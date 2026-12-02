@@ -6,7 +6,7 @@
   "latestVersion": "V.2026.49.1.2-alpha.1",
   "fileVersion": "2026.49.1.2-alpha.1",
   "minimumSupportedVersion": "V.2026.49.1.2",
-  "publishedAt": "2026-12-02T05:21:49Z",
+  "publishedAt": "2026-12-02T03:44:03Z",
   "releaseNotesUrl": "https://github.com/altoglobal-gif/ALTOVPN-WG-UPDATES/releases/tag/ubuntu-alpha-v.2026.49.1.2-alpha.1",
   "manifestUrl": "https://api.github.com/repos/altoglobal-gif/ALTOVPN-WG-UPDATES/contents/ubuntu-alpha.json?ref=main",
   "changeSummary": [
@@ -19,8 +19,8 @@
     "platform": "ubuntu-amd64",
     "fileName": "altovpn-wg_2026.49.1.2-alpha.1_amd64.deb",
     "downloadUrl": "https://github.com/altoglobal-gif/ALTOVPN-WG-UPDATES/releases/download/ubuntu-alpha-v.2026.49.1.2-alpha.1/altovpn-wg_2026.49.1.2-alpha.1_amd64.deb",
-    "sha256": "62FC02AB18162CC84D2E861B7748E007F1B882043A143B57C56D66AE2EEA93A1",
-    "sizeBytes": 51789226
+    "sha256": "45C336EE407D70CEF8566FA0AF10EE686F34532D9546D8A0123075A1C87669DC",
+    "sizeBytes": 51789618
   },
   "architectures": {
     "amd64": {
@@ -29,8 +29,8 @@
       "platform": "ubuntu-amd64",
       "fileName": "altovpn-wg_2026.49.1.2-alpha.1_amd64.deb",
       "downloadUrl": "https://github.com/altoglobal-gif/ALTOVPN-WG-UPDATES/releases/download/ubuntu-alpha-v.2026.49.1.2-alpha.1/altovpn-wg_2026.49.1.2-alpha.1_amd64.deb",
-      "sha256": "62FC02AB18162CC84D2E861B7748E007F1B882043A143B57C56D66AE2EEA93A1",
-      "sizeBytes": 51789226
+      "sha256": "45C336EE407D70CEF8566FA0AF10EE686F34532D9546D8A0123075A1C87669DC",
+      "sizeBytes": 51789618
     },
     "arm64": {
       "type": "ubuntu-deb",
@@ -38,8 +38,8 @@
       "platform": "ubuntu-arm64",
       "fileName": "altovpn-wg_2026.49.1.2-alpha.1_arm64.deb",
       "downloadUrl": "https://github.com/altoglobal-gif/ALTOVPN-WG-UPDATES/releases/download/ubuntu-alpha-v.2026.49.1.2-alpha.1/altovpn-wg_2026.49.1.2-alpha.1_arm64.deb",
-      "sha256": "CE0819A4F18E29DE306998F5E46A97E33A37C04440A5C501CAA250171FF257CE",
-      "sizeBytes": 48693598
+      "sha256": "EDBBCB27D49F984230D6E04C2ED63AAAC0027396F6F610A4DA2A63E975D0EF4A",
+      "sizeBytes": 48693680
     }
   },
   "updatePolicy": {
@@ -53,6 +53,6 @@
     "repository": "altoglobal-gif/ALTOVPN-WG-UPDATES",
     "tag": "ubuntu-alpha-v.2026.49.1.2-alpha.1",
     "sourceRepository": "altoglobal-gif/ALTOVPN-WG",
-    "sourceCommit": "0b4d8a7a4d050e181e0d81293a916c3dcae6fc38"
+    "sourceCommit": "2d34937"
   }
 }
