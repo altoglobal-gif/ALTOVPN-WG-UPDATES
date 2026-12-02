@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "appId": "ALTOVPN-WG",
+  "channel": "alpha",
+  "platform": "ubuntu",
+  "latestVersion": "V.2026.49.1.2-alpha.1",
+  "fileVersion": "2026.49.1.2-alpha.1",
+  "minimumSupportedVersion": "V.2026.49.1.2",
+  "publishedAt": "2026-12-02T05:21:49Z",
+  "releaseNotesUrl": "https://github.com/altoglobal-gif/ALTOVPN-WG-UPDATES/releases/tag/ubuntu-alpha-v.2026.49.1.2-alpha.1",
+  "manifestUrl": "https://api.github.com/repos/altoglobal-gif/ALTOVPN-WG-UPDATES/contents/ubuntu-alpha.json?ref=main",
+  "changeSummary": [
+    "Ubuntu 22.04 LTS & 24.04 LTS Alpha desktop client powered by shared .NET 8 AltoVpnWg.Core and systemd helper daemon.",
+    "Self-contained amd64 and arm64 .deb packages with WebKitGTK shell, AppIndicator tray, and SHA-256 verified updates."
+  ],
+  "artifact": {
+    "type": "ubuntu-deb",
+    "component": "desktop-client",
+    "platform": "ubuntu-amd64",
+    "fileName": "altovpn-wg_2026.49.1.2-alpha.1_amd64.deb",
+    "downloadUrl": "https://github.com/altoglobal-gif/ALTOVPN-WG-UPDATES/releases/download/ubuntu-alpha-v.2026.49.1.2-alpha.1/altovpn-wg_2026.49.1.2-alpha.1_amd64.deb",
+    "sha256": "62FC02AB18162CC84D2E861B7748E007F1B882043A143B57C56D66AE2EEA93A1",
+    "sizeBytes": 51789226
+  },
+  "architectures": {
+    "amd64": {
+      "type": "ubuntu-deb",
+      "component": "desktop-client",
+      "platform": "ubuntu-amd64",
+      "fileName": "altovpn-wg_2026.49.1.2-alpha.1_amd64.deb",
+      "downloadUrl": "https://github.com/altoglobal-gif/ALTOVPN-WG-UPDATES/releases/download/ubuntu-alpha-v.2026.49.1.2-alpha.1/altovpn-wg_2026.49.1.2-alpha.1_amd64.deb",
+      "sha256": "62FC02AB18162CC84D2E861B7748E007F1B882043A143B57C56D66AE2EEA93A1",
+      "sizeBytes": 51789226
+    },
+    "arm64": {
+      "type": "ubuntu-deb",
+      "component": "desktop-client",
+      "platform": "ubuntu-arm64",
+      "fileName": "altovpn-wg_2026.49.1.2-alpha.1_arm64.deb",
+      "downloadUrl": "https://github.com/altoglobal-gif/ALTOVPN-WG-UPDATES/releases/download/ubuntu-alpha-v.2026.49.1.2-alpha.1/altovpn-wg_2026.49.1.2-alpha.1_arm64.deb",
+      "sha256": "CE0819A4F18E29DE306998F5E46A97E33A37C04440A5C501CAA250171FF257CE",
+      "sizeBytes": 48693598
+    }
+  },
+  "updatePolicy": {
+    "requiresAdmin": false,
+    "installMode": "helper-deb-dpkg",
+    "touchesHelper": true,
+    "helperVersion": "V.2026.29.2.4",
+    "restartRequired": true
+  },
+  "source": {
+    "repository": "altoglobal-gif/ALTOVPN-WG-UPDATES",
+    "tag": "ubuntu-alpha-v.2026.49.1.2-alpha.1",
+    "sourceRepository": "altoglobal-gif/ALTOVPN-WG",
+    "sourceCommit": "0b4d8a7a4d050e181e0d81293a916c3dcae6fc38"
+  }
+}
