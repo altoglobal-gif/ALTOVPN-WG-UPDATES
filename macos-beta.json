@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "appId": "ALTOVPN-WG",
+  "channel": "beta",
+  "platform": "macos",
+  "latestVersion": "V.2026.49.1.2",
+  "fileVersion": "2026.49.1.2",
+  "minimumSupportedVersion": "V.2026.48.2.0",
+  "publishedAt": "2026-12-02T05:19:57Z",
+  "releaseNotesUrl": "https://github.com/altoglobal-gif/ALTOVPN-WG-UPDATES/releases/tag/v2026.49.1.2-macos",
+  "manifestUrl": "https://api.github.com/repos/altoglobal-gif/ALTOVPN-WG-UPDATES/contents/macos-beta.json?ref=beta",
+  "changeSummary": [
+    "Native macOS Apple Silicon (arm64) & Intel (x64) desktop client with Menu Bar Command Palette and privileged LaunchDaemon helper.",
+    "Alto Tools Hub 2-column Software Updates cockpit, zero-scroll Settings, and inline single-unlock Admin Mode UX."
+  ],
+  "artifact": {
+    "type": "macos-dmg",
+    "component": "desktop-client",
+    "platform": "macos-arm64",
+    "fileName": "ALTOVPN-WG-V.2026.49.1.2-macos-arm64.dmg",
+    "downloadUrl": "https://github.com/altoglobal-gif/ALTOVPN-WG-UPDATES/releases/download/v2026.49.1.2-macos/ALTOVPN-WG-V.2026.49.1.2-macos-arm64.dmg",
+    "sha256": "26947EA9FC9E8803438B3F81D9D9EC15ECEC3353A650D84D58E4507DBC65EDA9",
+    "sizeBytes": 71463928
+  },
+  "architectures": {
+    "arm64": {
+      "type": "macos-dmg",
+      "component": "desktop-client",
+      "platform": "macos-arm64",
+      "fileName": "ALTOVPN-WG-V.2026.49.1.2-macos-arm64.dmg",
+      "downloadUrl": "https://github.com/altoglobal-gif/ALTOVPN-WG-UPDATES/releases/download/v2026.49.1.2-macos/ALTOVPN-WG-V.2026.49.1.2-macos-arm64.dmg",
+      "sha256": "26947EA9FC9E8803438B3F81D9D9EC15ECEC3353A650D84D58E4507DBC65EDA9",
+      "sizeBytes": 71463928
+    },
+    "x64": {
+      "type": "macos-dmg",
+      "component": "desktop-client",
+      "platform": "macos-x64",
+      "fileName": "ALTOVPN-WG-V.2026.49.1.2-macos-x64.dmg",
+      "downloadUrl": "https://github.com/altoglobal-gif/ALTOVPN-WG-UPDATES/releases/download/v2026.49.1.2-macos/ALTOVPN-WG-V.2026.49.1.2-macos-x64.dmg",
+      "sha256": "5B0BCB0A26615ABD1579A4DFB4B0A8861837CDBD060112F12BE940D7A24EE94F",
+      "sizeBytes": 74789868
+    }
+  },
+  "updatePolicy": {
+    "requiresAdmin": false,
+    "installMode": "helper-dmg-replace",
+    "touchesHelper": true,
+    "helperVersion": "V.2026.29.2.4",
+    "restartRequired": true
+  },
+  "source": {
+    "repository": "altoglobal-gif/ALTOVPN-WG-UPDATES",
+    "tag": "v2026.49.1.2-macos",
+    "sourceRepository": "altoglobal-gif/ALTOVPN-WG",
+    "sourceCommit": "0b4d8a7a4d050e181e0d81293a916c3dcae6fc38"
+  }
+}
