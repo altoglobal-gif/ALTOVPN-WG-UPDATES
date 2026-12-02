@@ -46,14 +46,25 @@ SELECTED_CHANNEL=""
 
 fetch_manifest() {
   local ch="$1"
-  local url=""
+  local api_url=""
+  local raw_url=""
   case "$ch" in
-    stable) url="$BASE_RAW/main/ubuntu-stable.json" ;;
-    beta)   url="$BASE_RAW/beta/ubuntu-beta.json" ;;
-    alpha)  url="$BASE_RAW/main/ubuntu-alpha.json" ;;
-    *)      return 1 ;;
+    stable)
+      api_url="https://api.github.com/repos/altoglobal-gif/ALTOVPN-WG-UPDATES/contents/ubuntu-stable.json?ref=main"
+      raw_url="$BASE_RAW/main/ubuntu-stable.json"
+      ;;
+    beta)
+      api_url="https://api.github.com/repos/altoglobal-gif/ALTOVPN-WG-UPDATES/contents/ubuntu-beta.json?ref=beta"
+      raw_url="$BASE_RAW/beta/ubuntu-beta.json"
+      ;;
+    alpha)
+      api_url="https://api.github.com/repos/altoglobal-gif/ALTOVPN-WG-UPDATES/contents/ubuntu-alpha.json?ref=main"
+      raw_url="$BASE_RAW/main/ubuntu-alpha.json"
+      ;;
+    *) return 1 ;;
   esac
-  if curl -fsSL "$url" -o "$MANIFEST_FILE" 2>/dev/null; then
+  if curl -fsSL -H "Accept: application/vnd.github.raw" -H "User-Agent: ALTOVPN-Installer" "$api_url" -o "$MANIFEST_FILE" 2>/dev/null \
+     || curl -fsSL "$raw_url" -o "$MANIFEST_FILE" 2>/dev/null; then
     SELECTED_CHANNEL="$ch"
     return 0
   fi

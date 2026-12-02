@@ -30,9 +30,11 @@ esac
 CHANNEL="$(printf '%s' "${ALTOVPN_CHANNEL:-stable}" | tr '[:upper:]' '[:lower:]')"
 case "$CHANNEL" in
   stable)
+    API_URL="https://api.github.com/repos/altoglobal-gif/ALTOVPN-WG-UPDATES/contents/macos-stable.json?ref=main"
     MANIFEST_URL="https://raw.githubusercontent.com/altoglobal-gif/ALTOVPN-WG-UPDATES/main/macos-stable.json"
     ;;
   beta)
+    API_URL="https://api.github.com/repos/altoglobal-gif/ALTOVPN-WG-UPDATES/contents/macos-beta.json?ref=beta"
     MANIFEST_URL="https://raw.githubusercontent.com/altoglobal-gif/ALTOVPN-WG-UPDATES/beta/macos-beta.json"
     ;;
   *)
@@ -53,7 +55,8 @@ trap cleanup EXIT
 
 echo "==> Checking ALTOVPN-WG for macOS ($MAC_ARCH, channel: $CHANNEL)..."
 MANIFEST_FILE="$WORK_DIR/manifest.json"
-curl -fsSL "$MANIFEST_URL" -o "$MANIFEST_FILE"
+curl -fsSL -H "Accept: application/vnd.github.raw" -H "User-Agent: ALTOVPN-Installer" "$API_URL" -o "$MANIFEST_FILE" 2>/dev/null \
+  || curl -fsSL "$MANIFEST_URL" -o "$MANIFEST_FILE"
 
 read -r VERSION FILE_NAME DOWNLOAD_URL EXPECTED_SHA EXPECTED_SIZE < <(
   /usr/bin/python3 - "$MANIFEST_FILE" "$MAC_ARCH" <<'PY'

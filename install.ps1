@@ -9,10 +9,14 @@ $ErrorActionPreference = "Stop"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 $Channel = if ($env:ALTOVPN_CHANNEL) { $env:ALTOVPN_CHANNEL.Trim().ToLowerInvariant() } else { "stable" }
-$ManifestUrl = switch ($Channel) {
+$ApiUrl = switch ($Channel) {
+    "beta"   { "https://api.github.com/repos/altoglobal-gif/ALTOVPN-WG-UPDATES/contents/beta.json?ref=beta" }
+    "stable" { "https://api.github.com/repos/altoglobal-gif/ALTOVPN-WG-UPDATES/contents/stable.json?ref=main" }
+    default  { throw "Unsupported ALTOVPN_CHANNEL '$Channel'. Expected 'stable' or 'beta'." }
+}
+$RawFallbackUrl = switch ($Channel) {
     "beta"   { "https://raw.githubusercontent.com/altoglobal-gif/ALTOVPN-WG-UPDATES/beta/beta.json" }
     "stable" { "https://raw.githubusercontent.com/altoglobal-gif/ALTOVPN-WG-UPDATES/main/stable.json" }
-    default  { throw "Unsupported ALTOVPN_CHANNEL '$Channel'. Expected 'stable' or 'beta'." }
 }
 
 if (-not [Environment]::Is64BitOperatingSystem) {
@@ -20,7 +24,11 @@ if (-not [Environment]::Is64BitOperatingSystem) {
 }
 
 Write-Host "==> Checking ALTOVPN-WG ($Channel channel)..." -ForegroundColor Cyan
-$Manifest = Invoke-RestMethod -Uri $ManifestUrl -Headers @{ "Cache-Control" = "no-cache" }
+try {
+    $Manifest = Invoke-RestMethod -Uri $ApiUrl -Headers @{ "Accept" = "application/vnd.github.raw"; "User-Agent" = "ALTOVPN-Installer" }
+} catch {
+    $Manifest = Invoke-RestMethod -Uri $RawFallbackUrl -Headers @{ "Cache-Control" = "no-cache"; "User-Agent" = "ALTOVPN-Installer" }
+}
 
 # Prefer full setup (-setup.exe) so clean machines receive Desktop Client + AltoVpnWgHelper + WireGuard.
 $SetupArtifact = if ($Manifest.wireGuardInstallArtifact -and $Manifest.wireGuardInstallArtifact.downloadUrl) {
